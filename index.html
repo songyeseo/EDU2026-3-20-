@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>물리 공부 다시 시작하기 - 노베이스 가이드</title>
+    <!-- 구글 폰트 적용 (나눔고딕) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS 변수 설정 */
+        :root {
+            --primary-color: #a8dadc;
+            --secondary-color: #457b9d;
+            --bg-color: #f1faee;
+            --text-color: #1d3557;
+            --accent-color: #e63946;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nanum+Gothic', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* 헤더 및 네비게이션 */
+        header {
+            background-color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 메인 히어로 섹션 */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f1faee 0%, #a8dadc 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 컨테이너 */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* 4분할 격자 스타일 */
+        .grid-4-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: var(--primary-color);
+        }
+
+        .grid-item {
+            background: white;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid var(--primary-color);
+            transition: background 0.3s;
+        }
+
+        .grid-item:hover {
+            background-color: #f0f9fa;
+        }
+
+        .grid-item h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* 단계별 박스 스타일 */
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .step-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .step-num {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-right: 20px;
+            min-width: 40px;
+        }
+
+        /* 카드 레이아웃 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* 응원 섹션 */
+        .quote-section {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        #quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s;
+        }
+
+        .btn {
+            background-color: white;
+            color: var(--secondary-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .grid-4-split { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.8rem; }
+            .step-box { flex-direction: column; text-align: center; }
+            .step-num { margin-right: 0; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav id="main-nav"></nav>
+    </header>
+
+    <div id="hero-area" class="hero"></div>
+
+    <div class="container" id="main-content">
+        <!-- 자바스크립트로 섹션들이 여기에 생성됩니다 -->
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #999; font-size: 0.8rem;">
+        &copy; 2024 물리 노베이스 입문 가이드.
+    </footer>
+
+    <script>
+        // 1. 데이터 정의 (Data)
+        const APP_DATA = {
+            nav: [
+                { id: 'why', label: '왜 어려울까?' },
+                { id: 'steps', label: '시작 순서' },
+                { id: 'how', label: '공부 방법' },
+                { id: 'routine', label: '학습 루틴' },
+                { id: 'cheer', label: '응원' }
+            ],
+            hero: {
+                title: "물리 공부 다시 시작하기",
+                subtitle: "물리가 막막한 초보자를 위한 쉬운 입문 가이드",
+                desc: "복잡한 수식보다는 원리와 개념을 먼저 이해하는 것이 핵심입니다."
+            },
+            why: [
+                { title: "수학적 기초", desc: "기초 연산이나 그래프 해석이 낯설면 물리가 수학처럼 느껴져 어렵게 다가옵니다." },
+                { title: "개념의 단절", desc: "기초를 건너뛰면 내용이 연결되지 않아 마치 외계어처럼 들리게 됩니다." },
+                { title: "단순 암기 위주", desc: "공식의 유도 과정을 모른 채 암기만 하면 응용 문제에서 막히게 됩니다." },
+                { title: "성급한 문제 풀이", desc: "개념 이해 없이 문제부터 풀려는 습관이 물리에 대한 거부감을 만듭니다." }
+            ],
+            steps: [
+                "<strong>중학교 과학 복습:</strong> 힘, 운동, 에너지의 기본 개념을 가볍게 훑어봅니다.",
+                "<strong>기본 수학 점검:</strong> 비례식과 1차 함수 그래프 등 물리 도구를 익힙니다.",
+                "<strong>물리량과 단위:</strong> m, s, kg 등 각 기호의 약속을 정확히 이해합니다.",
+                "<strong>핵심 개념 익히기:</strong> 가속도와 뉴턴 역학 등 가장 중요한 뼈대를 세웁니다.",
+                "<strong>쉬운 문제 적용:</strong> 배운 내용을 아주 간단한 예제에 적용해 봅니다."
+            ],
+            how: [
+                "<strong>개념 읽기:</strong> 용어의 정의를 정확히 파악합니다.",
+                "<strong>쉬운 예시:</strong> 주변 현상과 연결해 봅니다.",
+                "<strong>공식 의미:</strong> 수식이 말하는 현상을 상상합니다.",
+                "<strong>오답 분석:</strong> 왜 틀렸는지 사고 과정을 점검합니다."
+            ],
+            routine: {
+                daily: ["20분: 새로운 개념 읽기", "20분: 예제 분석하기", "10분: 배운 내용 요약하기"],
+                weekend: "주간 요약 노트 가볍게 복습하기"
+            },
+            quotes: [
+                "이해가 느려도 괜찮다. 연결되기 시작하면 물리는 훨씬 쉬워진다.",
+                "물리는 암기 과목이 아니라 세상의 규칙을 찾아가는 탐험이다.",
+                "오늘 한 문장을 이해했다면, 당신은 어제보다 더 똑똑해졌다.",
+                "포기하지 마세요. 가장 어려운 건 '다시 시작하기'로 마음먹는 것이었습니다.",
+                "수식은 무서운 도구가 아니라, 생각을 정리해 주는 친절한 언어다.",
+                "지금은 안개 속 같아도 곧 선명해지는 순간이 옵니다."
+            ]
+        };
+
+        // 2. 렌더링 함수 (Rendering)
+        function initApp() {
+            renderNav();
+            renderHero();
+            renderWhySection();
+            renderStepsSection();
+            renderMethodAndRoutine();
+            renderQuoteSection();
+        }
+
+        function renderNav() {
+            const nav = document.getElementById('main-nav');
+            nav.innerHTML = APP_DATA.nav.map(item => `<a href="#${item.id}">${item.label}</a>`).join('');
+        }
+
+        function renderHero() {
+            const hero = document.getElementById('hero-area');
+            hero.innerHTML = `
+                <h1>${APP_DATA.hero.title}</h1>
+                <p>${APP_DATA.hero.subtitle}</p>
+                <p style="margin-top: 20px; font-size: 1rem; color: #555;">${APP_DATA.hero.desc}</p>
+            `;
+        }
+
+        function renderWhySection() {
+            const container = document.getElementById('main-content');
+            const section = document.createElement('section');
+            section.id = 'why';
+            section.innerHTML = `
+                <div class="section-title"><h2>왜 물리가 어려운가?</h2></div>
+                <div class="grid-4-split">
+                    ${APP_DATA.why.map(item => `
+                        <div class="grid-item">
+                            <h3>${item.title}</h3>
+                            <p>${item.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(section);
+        }
+
+        function renderStepsSection() {
+            const container = document.getElementById('main-content');
+            const section = document.createElement('section');
+            section.id = 'steps';
+            section.innerHTML = `
+                <div class="section-title"><h2>공부 시작 순서</h2></div>
+                <div class="step-container">
+                    ${APP_DATA.steps.map((step, index) => `
+                        <div class="step-box">
+                            <div class="step-num">${String(index + 1).padStart(2, '0')}</div>
+                            <div>${step}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(section);
+        }
+
+        function renderMethodAndRoutine() {
+            const container = document.getElementById('main-content');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'card-grid';
+            wrapper.innerHTML = `
+                <section id="how">
+                    <div class="section-title"><h2>단계별 공부 방법</h2></div>
+                    <div class="card">
+                        <ul style="list-style-position: inside; padding: 10px;">
+                            ${APP_DATA.how.map(item => `<li style="margin-top:10px;">${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                </section>
+                <section id="routine">
+                    <div class="section-title"><h2>추천 학습 루틴</h2></div>
+                    <div class="card">
+                        <div style="margin-bottom: 10px;"><strong>평일 (하루 50분)</strong></div>
+                        ${APP_DATA.routine.daily.map(r => `<p>• ${r}</p>`).join('')}
+                        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                        <div><strong>주말</strong></div>
+                        <p>• ${APP_DATA.routine.weekend}</p>
+                    </div>
+                </section>
+            `;
+            container.appendChild(wrapper);
+        }
+
+        function renderQuoteSection() {
+            const container = document.getElementById('main-content');
+            const section = document.createElement('section');
+            section.id = 'cheer';
+            section.innerHTML = `
+                <div class="quote-section">
+                    <h2>오늘의 응원 한마디</h2>
+                    <div id="quote-text">"${APP_DATA.quotes[0]}"</div>
+                    <button class="btn" id="change-quote-btn">다른 응원 보기</button>
+                </div>
+            `;
+            container.appendChild(section);
+
+            // 이벤트 리스너 연결
+            document.getElementById('change-quote-btn').addEventListener('click', changeQuote);
+        }
+
+        // 3. 기능 함수 (Functions)
+        function changeQuote() {
+            const quoteElement = document.getElementById('quote-text');
+            const randomIndex = Math.floor(Math.random() * APP_DATA.quotes.length);
+            
+            quoteElement.style.opacity = 0;
+            setTimeout(() => {
+                quoteElement.innerText = `"${APP_DATA.quotes[randomIndex]}"`;
+                quoteElement.style.opacity = 1;
+            }, 200);
+        }
+
+        // 앱 실행
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
+
